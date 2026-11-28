@@ -1,0 +1,93 @@
+seed_urls:
+  - https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  - https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  - https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  - https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+  - https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+
+# Hand-maintained, never crawled. 18 entries + 5 seeds = 23 sources (15-25).
+# type: education -> advice/PII refusals; type: factsheet + scheme -> performance
+# refusals. Every URL below was verified with an HTTP 200 probe on 2026-11-24.
+allowlist_urls:
+  - url: https://www.sebi.gov.in/
+    type: education
+    title: SEBI investor education
+  - url: https://www.amfiindia.com/
+    type: education
+    title: AMFI investor education
+  - url: https://investor.sebi.gov.in/
+    type: education
+    title: SEBI investor education portal
+  - url: https://investor.sebi.gov.in/Investor-charter.html
+    type: education
+    title: SEBI investor charter
+  - url: https://investor.sebi.gov.in/Investor-support.html
+    type: education
+    title: SEBI investor support
+  - url: https://investor.sebi.gov.in/due_diligence.html
+    type: education
+    title: SEBI due diligence guidance
+  - url: https://investor.sebi.gov.in/cautiontoinvestor.html
+    type: education
+    title: SEBI investor cautions
+  - url: https://investor.sebi.gov.in/smartinvestor.html
+    type: education
+    title: SEBI smart investor
+  - url: https://investor.sebi.gov.in/moneymatters.html
+    type: education
+    title: SEBI money matters
+  - url: https://investor.sebi.gov.in/inv_aware_edu_videos.html
+    type: education
+    title: SEBI investor education videos
+  - url: https://investor.sebi.gov.in/secure_ur_inv_account.html
+    type: education
+    title: SEBI secure your investment account
+  - url: https://www.amfiindia.com/mutual-fund
+    type: education
+    title: AMFI mutual fund basics
+  - url: https://www.amfiindia.com/net-asset-value
+    type: education
+    title: AMFI NAV information
+  - url: https://www.mutualfundssahihai.com/en
+    type: education
+    title: Mutual Funds Sahi Hai investor education
+  - url: https://files.hdfcfund.com/s3fs-public/Others/2026-05/Fund%20Facts%20-%20HDFC%20Large%20Cap%20Fund_April%2026.pdf
+    type: factsheet
+    scheme: HDFC Large Cap Fund Direct Growth
+    title: HDFC Large Cap Fund factsheet
+  - url: https://files.hdfcfund.com/s3fs-public/Others/2026-09/Fund%20Facts%20-%20HDFC%20Flexi%20Cap%20Fund_September%2026_0.pdf
+    type: factsheet
+    scheme: HDFC Flexi Cap Direct Plan Growth
+    title: HDFC Flexi Cap Fund factsheet
+  - url: https://files.hdfcfund.com/s3fs-public/Others/2026-09/Fund%20Facts%20-%20HDFC%20Mid-Cap%20Fund_August%2026.pdf
+    type: factsheet
+    scheme: HDFC Mid Cap Fund Direct Growth
+    title: HDFC Mid Cap Fund factsheet
+  - url: https://files.hdfcfund.com/s3fs-public/Others/2026-10/Fund%20Facts%20-%20HDFC%20ELSS%20-%20Tax%20Saver%20Fund.pdf
+    type: factsheet
+    scheme: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    title: HDFC ELSS Tax Saver Fund factsheet
+
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+vector_store: chroma
+chroma_persist_dir: data/chroma
+chroma_collection: hdfc_mf_facts
+chunk_target_tokens: 400
+chunk_overlap_tokens: 60
+top_k: 4
+similarity_floor: 0.35
+llm_provider: groq
+llm_max_tokens: 300
+llm_timeout_s: 30
+
+# Scraping
+fetch_timeout_s: 30
+user_agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36
+
+paths:
+  raw: data/raw
+  chunks: data/chunks
+  embeddings: data/embeddings
+  traces: data/traces
+
+debug_allow_partial_ingest: false

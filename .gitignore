@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+# Generated artifacts
+data/raw/
+data/chunks/
+data/embeddings/
+data/chroma/
+data/traces/

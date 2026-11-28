@@ -1,0 +1,168 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #1c2430;
+  --muted: #5b6675;
+  --accent: #0a7d4b;
+  --border: #dfe3e8;
+  --error: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.welcome {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.disclaimer {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.examples {
+  margin: 28px 0 20px;
+}
+
+.examples-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.example-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.example {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.example:hover {
+  border-color: var(--accent);
+}
+
+.ask {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#question {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+#question:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#submit {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.answer-card {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.answer {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.citation {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.citation a {
+  color: var(--accent);
+}
+
+.date-line {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.route {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.error {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--error);
+  border-radius: 10px;
+  color: var(--error);
+  background: #fdecea;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
