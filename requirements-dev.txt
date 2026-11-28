@@ -1,0 +1,12 @@
+# Full local toolchain: runtime deps + ingestion, other LLM providers, tests.
+-r requirements.txt
+uvicorn[standard]
+lxml
+trafilatura
+tiktoken
+sentence-transformers
+openai
+google-genai
+anthropic
+mistralai
+pytest

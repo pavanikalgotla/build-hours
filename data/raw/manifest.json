@@ -1,0 +1,44 @@
+{
+  "run_id": "bbccfbd31797",
+  "fetched_at": "2026-11-28T17:03:08.954339+00:00",
+  "run_date": "2026-11-28",
+  "pages": [
+    {
+      "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "name": "HDFC Mutual Fund",
+      "file": "amc-hdfc-mutual-funds.json",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "name": "HDFC Large Cap Fund Direct Growth",
+      "file": "hdfc-large-cap-fund-direct-growth.json",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "name": "HDFC Flexi Cap Direct Plan Growth",
+      "file": "hdfc-equity-fund-direct-growth.json",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "name": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
+      "file": "hdfc-elss-tax-saver-fund-direct-plan-growth.json",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "name": "HDFC Mid Cap Fund Direct Growth",
+      "file": "hdfc-mid-cap-fund-direct-growth.json",
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "ok_count": 5,
+  "failed_count": 0
+}

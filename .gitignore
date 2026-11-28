@@ -5,9 +5,13 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# Generated artifacts
-data/raw/
-data/chunks/
-data/embeddings/
-data/chroma/
+# Generated artifacts. Keep only the files the deployed reader needs so the
+# serverless bundle contains the corpus but never local traces or secrets.
+data/raw/*
+!data/raw/manifest.json
+data/chunks/*
+!data/chunks/chunks.jsonl
+data/embeddings/*
+!data/embeddings/embeddings.jsonl
+!data/embeddings/manifest.json
 data/traces/

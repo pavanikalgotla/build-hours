@@ -1,0 +1,21 @@
+[project]
+name = "hdfc-mf-facts-assistant"
+version = "1.0.0"
+description = "Facts-only HDFC Mutual Fund assistant with one citation per answer"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi",
+  "pydantic",
+  "pyyaml",
+  "python-dotenv",
+  "httpx",
+  "beautifulsoup4",
+  "chromadb",
+  "onnxruntime",
+  "tokenizers",
+  "numpy",
+  "groq",
+]
+
+[tool.vercel]
+entrypoint = "app.ui:app"

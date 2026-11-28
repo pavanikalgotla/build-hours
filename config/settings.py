@@ -62,6 +62,7 @@ class Settings(BaseModel):
     allowlist_urls: list[AllowlistEntry] = Field(default_factory=list)
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_runtime: Literal["torch", "onnx"] = "torch"
     vector_store: Literal["chroma"] = "chroma"
     chroma_persist_dir: Path = Path("data/chroma")
     chroma_collection: str = "hdfc_mf_facts"
@@ -201,6 +202,16 @@ def get_settings() -> Settings:
     raw = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
     if not isinstance(raw, dict):
         raise ValueError("config/config.yaml must contain a mapping")
+
+    # Serverless overrides: the deployed filesystem is read-only except /tmp.
+    if runtime := os.getenv("EMBEDDING_RUNTIME"):
+        raw["embedding_runtime"] = runtime
+    if chroma_dir := os.getenv("HDFC_CHROMA_DIR"):
+        raw["chroma_persist_dir"] = chroma_dir
+    if traces_dir := os.getenv("HDFC_TRACES_DIR"):
+        paths = dict(raw.get("paths") or {})
+        paths["traces"] = traces_dir
+        raw["paths"] = paths
 
     api_keys = {
         provider: value

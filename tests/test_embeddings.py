@@ -119,3 +119,16 @@ def test_read_embeddings_requires_the_file(tmp_path: Path) -> None:
     settings = _settings(tmp_path)
     with pytest.raises(FileNotFoundError):
         read_embeddings(settings)
+
+
+def test_default_encoder_onnx_is_normalised(tmp_path: Path) -> None:
+    """The serverless encoder produces the same 384-dim normalised vectors."""
+    from pipeline.embed import default_encoder
+
+    settings = _settings(tmp_path)
+    settings.embedding_runtime = "onnx"
+    vectors = default_encoder(settings)(["expense ratio of HDFC Large Cap Fund"])
+
+    assert len(vectors) == 1
+    assert len(vectors[0]) == 384
+    assert math.isclose(math.sqrt(sum(v * v for v in vectors[0])), 1.0, abs_tol=1e-5)

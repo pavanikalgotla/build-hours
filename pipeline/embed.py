@@ -61,7 +61,16 @@ def _get_model(name: str):  # pragma: no cover - loads a real model
 
 
 def default_encoder(settings: Settings) -> Encoder:  # pragma: no cover - heavy
-    """Return an encoder backed by ``settings.embedding_model``."""
+    """Return an encoder backed by ``settings.embedding_model``.
+
+    The deployed runtime uses the ONNX export of the same checkpoint, so no
+    torch dependency is needed in the function bundle.
+    """
+    if settings.embedding_runtime == "onnx":
+        from pipeline.onnx_encoder import encode
+
+        return encode
+
     model = _get_model(settings.embedding_model)
 
     def encode(texts: list[str]) -> list[list[float]]:

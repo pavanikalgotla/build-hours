@@ -69,6 +69,8 @@ allowlist_urls:
     title: HDFC ELSS Tax Saver Fund factsheet
 
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
+# torch for local ingestion; onnx for the serverless query runtime (same weights).
+embedding_runtime: torch
 vector_store: chroma
 chroma_persist_dir: data/chroma
 chroma_collection: hdfc_mf_facts

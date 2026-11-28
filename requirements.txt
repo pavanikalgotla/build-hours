@@ -1,18 +1,13 @@
+# Runtime dependencies only (used by the Vercel Python runtime).
+# Local development/ingestion uses requirements-dev.txt.
 fastapi
-uvicorn[standard]
-httpx
-beautifulsoup4
-lxml
-trafilatura
 pydantic
 pyyaml
 python-dotenv
+httpx
+beautifulsoup4
 chromadb
-sentence-transformers
-tiktoken
+onnxruntime
+tokenizers
+numpy
 groq
-openai
-google-genai
-anthropic
-mistralai
-pytest

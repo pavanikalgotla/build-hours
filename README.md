@@ -14,7 +14,7 @@ Requires Python 3.13 (developed on 3.13.17).
 # 1. Environment
 /usr/local/bin/python3.13 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 # 2. Secrets and model id (never committed)
 cp .env.example .env
@@ -33,6 +33,39 @@ cp .env.example .env
 ```
 
 Fact answers need a provider key. Refusals and misses work without one.
+
+---
+
+## Deploy to Vercel
+
+The repo is deployment-ready: `pyproject.toml` points Vercel at `app.ui:app`, `vercel.json` sets a 60-second function timeout, `requirements.txt` is the torch-free runtime set, and the 116-chunk corpus plus ONNX weights are committed. The function bundle is roughly 350 MB (under Vercel's 500 MB limit); the ONNX export produces the same vectors as the local torch model (cosine 1.0 on calibration probes).
+
+**Dashboard steps**
+
+1. Vercel → **Add New… → Project** → import `https://github.com/pavanikalgotla/build-hours.git`.
+2. Framework preset: **FastAPI**. Root Directory: `.` (default). Leave Build Command and Output Directory at their defaults — Vercel installs `requirements.txt`.
+3. Add these **Environment Variables** for Production (and Preview if you want previews to answer facts):
+
+   | Name | Value |
+   | --- | --- |
+   | `GROQ_API_KEY` | your Groq API key |
+   | `LLM_MODEL` | `qwen/qwen3.8-27b` |
+
+   Vercel sets `VERCEL=1` automatically. `vercel_bootstrap.py` then sets `EMBEDDING_RUNTIME=onnx`, `HDFC_CHROMA_DIR=/tmp/hdfc-mf-chroma`, and `HDFC_TRACES_DIR=/tmp/hdfc-mf-traces`. You do **not** need to add those three yourself.
+4. **Deploy**. Check `https://<project>.vercel.app/health` → `{"status":"ok"}`.
+
+**CLI alternative** (needs Node 20+):
+
+```bash
+npm i -g vercel
+vercel login
+vercel link
+vercel env add GROQ_API_KEY production
+vercel env add LLM_MODEL production
+vercel --prod
+```
+
+`.env` is never committed — set secrets only in Vercel. To refresh the deployed corpus, re-run the local ingest, commit the changed `data/raw/manifest.json`, `data/chunks/chunks.jsonl`, `data/embeddings/`, and `data/chroma/`, then redeploy.
 
 ---
 

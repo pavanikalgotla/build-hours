@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import vercel_bootstrap  # noqa: F401  -- serverless-only /tmp setup, no-op locally
+
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException

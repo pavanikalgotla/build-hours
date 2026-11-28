@@ -1,0 +1,7 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "count": 116,
+  "normalized": true,
+  "generated_at": "2026-11-28T17:03:17.348472+00:00"
+}
